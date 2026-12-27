@@ -1,0 +1,32 @@
+FITNESS TRACKER PROJECT SUMMARY
+===============================
+Date: December 27, 2026
+Project Type: Laravel API Assignment
+
+1. SETUP
+- Created Laravel project: fitness_tracker
+- Installed Laravel Sanctum for API authentication.
+- Configured database migrations for Users, Activities, and ActivityLogs.
+
+2. IMPLEMENTED FEATURES
+- User Profile: Height, weight (kg), unit preference (kg/lbs).
+- Activity Management: CRUD for activities (name, MET value).
+- Activity Logging: Record duration, calories burned, and weight lost.
+- Advanced Stats: Average calories, max calories, and biggest weight loss interval.
+- Unit Conversion: Kilo to Lbs and vice versa via API.
+- BMI Verification: External service simulation for BMI calculation.
+
+3. AUTHENTICATION (Implemented in AuthController)
+- POST /api/register: Create user + return token.
+- POST /api/login: Login + return token.
+- POST /api/logout: Revoke current token.
+
+4. API ENDPOINTS
+- Public: /api/register, /api/login, /api/convert, /api/verify-bmi
+- Protected (Sanctum): /api/logout, /api/profile (GET/PUT), /api/activities (GET/POST), /api/logs (GET/POST), /api/stats
+
+5. CORE LOGIC (FitnessService)
+- Formulas used: 
+  - BMI = weight / height^2
+  - Calories Burned = MET * weight_kg * (duration / 60)
+  - Weight Lost (kg) = calories_burned / 7700
